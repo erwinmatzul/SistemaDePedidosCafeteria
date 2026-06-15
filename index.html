@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café - Sistema de Pedidos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="main-header py-3 mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="logo-area d-flex align-items-center">
+                <div class="logo-icon me-2">
+                    <i class="fa-solid fa-mug-hot"></i>
+                </div>
+                <div>
+                    <h1 class="logo-title m-0">Aroma & Café</h1>
+                    <small class="logo-subtitle text-muted">Mini Sistema de Pedidos</small>
+                </div>
+            </div>
+            <div class="quick-stats d-none d-md-flex gap-3">
+                <div class="stat-box">
+                    <span class="stat-label">Moneda de visualización:</span>
+                    <span class="stat-value">Quetzales (Q)</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+
+        <section class="toolbar-section p-4 mb-4">
+            <div class="row g-3 align-items-center">
+                <div class="col-12 col-lg-4">
+                    <div class="search-box position-relative">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="product-search" class="form-control"
+                            placeholder="Buscar tu café o platillo favorito...">
+                    </div>
+                </div>
+                <div class="col-12 col-lg-8">
+                    <div id="categories-filter-container"
+                        class="categories-filter d-flex flex-wrap gap-2 justify-content-lg-end">
+
+                        <button class="btn btn-filter todo active" data-category="Todas"><i
+                                class="fa-solid fa-border-all me-1 todo"></i> Todas</button>
+
+                        <button class="btn btn-filter bebidaCaliente" id="" data-category="Bebida caliente"><i
+                                class="fa-solid fa-fire me-1 bebidaCaliente" data-category="Bebida caliente"></i></i>
+                            Bebidas calientes</button>
+
+                        <button class="btn btn-filter bebidaFria" data-category="Bebida fría"><i
+                                class="fa-solid fa-snowflake me-1 bebidaFria" data-category="Bebida fría"></i> Bebidas
+                            frías</button>
+
+                        <button class="btn btn-filter postre" data-category="Postre"><i
+                                class="fa-solid fa-ice-cream me-1 postre" data-category="Postre"></i>
+                            Postres</button>
+                        <button class="btn btn-filter comida" data-category="Comida"><i
+                                class="fa-solid fa-utensils me-1 comida" data-category="Comida"></i>
+                            Comida</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-4">
+
+            <section class="col-12 col-xl-7 col-xxl-8">
+                <div class="section-title-container mb-3 d-flex align-items-center justify-content-between">
+                    <h2 class="h5 section-heading m-0"><i class="fa-solid fa-list me-2"></i>Menú Disponible</h2>
+                    <span class="badge count-badge"></span>
+                </div>
+
+                <div id="products-container" class="row row-cols-1 row-cols-md-2 g-3"></div>
+
+            </section>
+            <section class="col-12 col-xl-5 col-xxl-4">
+                <div class="sticky-sidebar">
+                    <div class="section-title-container mb-3 d-flex align-items-center justify-content-between">
+                        <h2 class="h5 section-heading m-0"><i class="fa-solid fa-receipt me-2"></i>Tu Pedido</h2>
+                        <button id="btn-clear-order" class="btn btn-sm btn-clear-all d-none"><i
+                                class="fa-solid fa-trash-can me-1"></i>Vaciar todo</button>
+                    </div>
+
+                    <div class="card order-card shadow-sm mb-4">
+                        <div class="card-body p-0">
+
+                            <div class="pedidoVacio d-flex flex-column align-items-center justify-content-center py-5">
+                                <div class="empty-order-icon">
+                                    <i class="fa-solid fa-mug-hot"></i>
+                                </div>
+
+                                <h5 class="mt-3 mb-2">Esperando tu selección</h5>
+
+                                <p class="text-muted text-center mb-0" style="max-width: 280px;">
+                                    Agrega bebidas, postres o comidas para comenzar tu pedido.
+                                </p>
+                            </div>
+
+                            <div id="order-items-container" class="order-items-list p-3 d-none"></div>
+
+                            <div class="order-totals-section p-3 d-none">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="total-label text-muted">Subtotal</span>
+                                    <span id="summary-subtotal" class="total-value fw-medium">Q0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="total-label text-muted">Impuesto / Recargo (12%)</span>
+                                    <span id="summary-tax" class="total-value fw-medium">Q0.00</span>
+                                </div>
+                                <hr class="my-2 border-dashed">
+                                <div class="d-flex justify-content-between align-items-center mt-2 py-1">
+                                    <span class="grand-total-label">Total Final</span>
+                                    <span id="summary-total" class="grand-total-value">Q0.00</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3 bg-light border-top rounded-bottom d-none containerBtnFinalizado">
+                                <button id="btn-finalize-order" class="btn btn-checkout w-100 py-2.5 fw-bold"
+                                    data-bs-toggle="modal" data-bs-target="#modalResumenFinal">
+                                    <i class="fa-solid fa-circle-check me-2"></i> Finalizar Pedido
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+
+
+    <div class="modal fade" id="modalResumenFinal" tabindex="-1" aria-labelledby="modalResumenFinalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content receipt-modal">
+                <div class="modal-body p-4 text-center">
+
+                    <div class="receipt-success-icon mb-3 mx-auto">
+                        <i class="fa-solid fa-circle-check text-success fa-3x"></i>
+                    </div>
+
+                    <h5 class="modal-title receipt-title mb-1" id="modalResumenFinalLabel">Pedido Finalizado</h5>
+                    <p class="text-muted small mb-4">Comprobante de Caja Simulada</p>
+
+                    <div class="receipt-box text-start p-3 mb-4">
+                        <div class="border-bottom pb-2 mb-2 text-center text-uppercase small fw-bold text-muted">
+                            Productos Adquiridos
+                        </div>
+
+                        <ul id="receipt-products-list" class="list-unstyled m-0 receipt-items-list"></ul>
+
+                        <hr class="my-2 border-dashed">
+
+                        <div class="d-flex justify-content-between pt-1 font-monospace fw-bold">
+                            <span>Total pagado:</span>
+                            <span id="receipt-total-value" class="text-success-custom">Q51.00</span>
+                        </div>
+                    </div>
+
+                    <p class="receipt-thankyou-message mb-4">☕ Gracias por tu compra.</p>
+
+                    <button id="btnNuevoPedidoModal" type="button" class="btn btn-receipt-close w-100"
+                        data-bs-dismiss="modal">
+                        Aceptar y Nuevo Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
